@@ -1,0 +1,338 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c2e7cacb-49f7-47fa-9059-a4f57d978823",
+      "name": "When chat message received",
+      "webhookId": "032dc089-5df8-4f67-b409-8605ca0e4316"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        144,
+        0
+      ],
+      "id": "6b8de7ac-93b1-429c-8ace-1277612c134f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        208
+      ],
+      "id": "e0effc1a-713f-496c-be1a-3643f0779b18",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        352
+      ],
+      "id": "27fb2686-c43f-4bc1-9c63-1631bfefc4e3",
+      "name": "Update row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IPlWRmzDIcBZQGEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailHitlTool",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        208
+      ],
+      "id": "d140493a-64a2-4939-82ff-e2a4ab3d5973",
+      "name": "Gmail",
+      "webhookId": "3a3760eb-7adc-4740-8cfa-19f62a612498"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1MkRVcvGC0WJ2ph_baRHmciWHq5aAmiG4EeOmZJtvqm8",
+          "mode": "list",
+          "cachedResultName": "Nexa_Restaurant_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MkRVcvGC0WJ2ph_baRHmciWHq5aAmiG4EeOmZJtvqm8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MkRVcvGC0WJ2ph_baRHmciWHq5aAmiG4EeOmZJtvqm8/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        128
+      ],
+      "id": "63d32ec5-2eeb-4d43-b098-8857a8c7fc54",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IPlWRmzDIcBZQGEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1MkRVcvGC0WJ2ph_baRHmciWHq5aAmiG4EeOmZJtvqm8",
+          "mode": "list",
+          "cachedResultName": "Nexa_Restaurant_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MkRVcvGC0WJ2ph_baRHmciWHq5aAmiG4EeOmZJtvqm8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MkRVcvGC0WJ2ph_baRHmciWHq5aAmiG4EeOmZJtvqm8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Food_name": "={{ $fromAI('food_name', 'Name of food ordered by customer') }}",
+            "Catagory": "={{ $fromAI('category', 'Food category such as Rice, Fast Food or Curry') }}",
+            "Portion": "={{ $fromAI('portion', 'Selected portion such as Single, Double, Half or Full') }}",
+            "Price": "={{ $fromAI('price', 'Price of selected food from verified menu') }}",
+            "Availability": "={{ $fromAI('availability', 'Is the food currently available? Use Yes or No based on menu data') }}",
+            "Deal": "={{ $fromAI('deal', 'Available discount, combo offer or deal for this food item. Use None if no deal exists') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Food_name",
+              "displayName": "Food_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Catagory",
+              "displayName": "Catagory",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Portion",
+              "displayName": "Portion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Availability",
+              "displayName": "Availability",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Deal",
+              "displayName": "Deal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        304
+      ],
+      "id": "79517171-245d-4ade-b696-6039700b9471",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OEXjZSv8Rl53DoET",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        16,
+        208
+      ],
+      "id": "05d8001e-8432-4eef-bd7e-d9b0d0d2aa5e",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "85gn7M4GqJ1s7RNT",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "Gmail",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9ab64c7b-f50a-42f7-9455-b6902b5d29bb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4e6a7fec59acada94bddae4f071ef32e2c2fe3d341cece678583a3b3408c1a7a"
+  },
+  "nodeGroups": [],
+  "id": "I2BLibWKxbeZSunK",
+  "tags": []
+}
